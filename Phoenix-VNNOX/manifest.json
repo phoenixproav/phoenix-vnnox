@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Phoenix VNNOX Batch Playlists",
+  "description": "Upload files to VNNOX AD and create a verified single-item playlist for each filename.",
+  "version": "1.2.0",
+  "permissions": ["storage"],
+  "action": { "default_title": "Open VNNOX batch playlists" },
+  "background": { "service_worker": "launch.js" },
+  "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" },
+  "web_accessible_resources": [{
+    "resources": ["icon128.png"],
+    "matches": ["https://us.vnnox.com/*"]
+  }],
+  "content_scripts": [{
+    "matches": ["https://us.vnnox.com/advanced/*"],
+    "js": ["vnnox.js", "batch.js"],
+    "run_at": "document_idle"
+  }]
+}
